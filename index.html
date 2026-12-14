@@ -134,7 +134,7 @@
     border-spacing: 0;
     table-layout: fixed;
   }
-  /* 六列等宽；table-layout: fixed 下不设 col 宽度即自动均分 */
+  /* 五列等宽；table-layout: fixed 下不设 col 宽度即自动均分 */
 
   th, td {
     text-align: center;
@@ -348,12 +348,11 @@
       <div class="table-wrap">
         <table>
           <colgroup>
-            <col><col><col><col><col><col>
+            <col><col><col><col><col>
           </colgroup>
           <thead>
             <tr>
               <th class="col-name-h"><span class="th-main">零售经理</span></th>
-              <th><span class="th-sub">T-2天试驾后</span><span class="th-main">一次跟进率</span></th>
               <th><span class="th-sub">昨日 B10</span><span class="th-main">智驾使用率</span></th>
               <th><span class="th-sub">昨日 D19</span><span class="th-main">智驾使用率</span></th>
               <th><span class="th-sub">昨日晨夕会</span><span class="th-main">执行率</span></th>
@@ -361,18 +360,18 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td class="col-name">李传华</td><td class="bad">82.2%</td><td class="bad">47.1%</td><td class="bad">62.5%</td><td title="晨会 7 店 + 夕会 7 店 = 14 店次 ÷（15 店 × 2）= 46.7%">46.7%</td><td class="col-bot3"><span class="pill hot" title="红标项：T-2天试驾后一次跟进率、昨日B10智驾使用率、昨日D19智驾使用率">3</span></td></tr>
-            <tr><td class="col-name">胡浩</td><td class="bad">79.8%</td><td>71.4%</td><td class="bad">33.3%</td><td class="good" title="晨会 4 店 + 夕会 4 店 = 8 店次 ÷（5 店 × 2）= 80.0%">80.0%</td><td class="col-bot3"><span class="pill hot" title="红标项：T-2天试驾后一次跟进率、昨日D19智驾使用率">2</span></td></tr>
-            <tr><td class="col-name">陈恒惕</td><td class="good">92.2%</td><td class="bad">20.0%</td><td class="bad">0.0%</td><td class="good" title="晨会 5 店 + 夕会 5 店 = 10 店次 ÷（6 店 × 2）= 83.3%">83.3%</td><td class="col-bot3"><span class="pill hot" title="红标项：昨日B10智驾使用率、昨日D19智驾使用率">2</span></td></tr>
-            <tr><td class="col-name">李博恩</td><td>87.8%</td><td>75.0%</td><td class="good">100.0%</td><td class="bad" title="晨会 2 店 + 夕会 0 店 = 2 店次 ÷（5 店 × 2）= 20.0%">20.0%</td><td class="col-bot3"><span class="pill" title="红标项：昨日晨夕会执行率">1</span></td></tr>
-            <tr><td class="col-name">黄伟峰</td><td class="bad">81.8%</td><td>76.2%</td><td>88.2%</td><td title="晨会 6 店 + 夕会 6 店 = 12 店次 ÷（12 店 × 2）= 50.0%">50.0%</td><td class="col-bot3"><span class="pill" title="红标项：T-2天试驾后一次跟进率">1</span></td></tr>
-            <tr><td class="col-name">余子恩</td><td>86.9%</td><td class="good">83.3%</td><td class="good">100.0%</td><td class="bad" title="晨会 8 店 + 夕会 5 店 = 13 店次 ÷（16 店 × 2）= 40.6%">40.6%</td><td class="col-bot3"><span class="pill" title="红标项：昨日晨夕会执行率">1</span></td></tr>
-            <tr><td class="col-name">郭天文</td><td>86.1%</td><td>62.5%</td><td>83.3%</td><td class="bad" title="晨会 2 店 + 夕会 3 店 = 5 店次 ÷（6 店 × 2）= 41.7%">41.7%</td><td class="col-bot3"><span class="pill" title="红标项：昨日晨夕会执行率">1</span></td></tr>
-            <tr><td class="col-name">秦启超</td><td class="good">90.9%</td><td class="bad">41.7%</td><td class="good">100.0%</td><td title="晨会 7 店 + 夕会 5 店 = 12 店次 ÷（9 店 × 2）= 66.7%">66.7%</td><td class="col-bot3"><span class="pill" title="红标项：昨日B10智驾使用率">1</span></td></tr>
-            <tr><td class="col-name">方任昊</td><td>86.1%</td><td>50.0%</td><td>90.0%</td><td class="good" title="晨会 9 店 + 夕会 8 店 = 17 店次 ÷（10 店 × 2）= 85.0%">85.0%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
-            <tr><td class="col-name">罗捷</td><td>88.0%</td><td>66.7%</td><td class="good">100.0%</td><td title="晨会 5 店 + 夕会 4 店 = 9 店次 ÷（7 店 × 2）= 64.3%">64.3%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
-            <tr><td class="col-name">熊俊晖</td><td>89.7%</td><td class="good">85.7%</td><td class="good">100.0%</td><td title="晨会 10 店 + 夕会 8 店 = 18 店次 ÷（12 店 × 2）= 75.0%">75.0%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
-            <tr><td class="col-name">高峰强</td><td class="good">91.4%</td><td class="good">100.0%</td><td>66.7%</td><td title="晨会 2 店 + 夕会 1 店 = 3 店次 ÷（3 店 × 2）= 50.0%">50.0%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
+            <tr><td class="col-name">李传华</td><td class="bad">47.1%</td><td class="bad">62.5%</td><td title="晨会 7 店 + 夕会 7 店 = 14 店次 ÷（15 店 × 2）= 46.7%">46.7%</td><td class="col-bot3"><span class="pill hot" title="红标项：昨日B10智驾使用率、昨日D19智驾使用率">2</span></td></tr>
+            <tr><td class="col-name">陈恒惕</td><td class="bad">20.0%</td><td class="bad">0.0%</td><td class="good" title="晨会 5 店 + 夕会 5 店 = 10 店次 ÷（6 店 × 2）= 83.3%">83.3%</td><td class="col-bot3"><span class="pill hot" title="红标项：昨日B10智驾使用率、昨日D19智驾使用率">2</span></td></tr>
+            <tr><td class="col-name">胡浩</td><td>71.4%</td><td class="bad">33.3%</td><td class="good" title="晨会 4 店 + 夕会 4 店 = 8 店次 ÷（5 店 × 2）= 80.0%">80.0%</td><td class="col-bot3"><span class="pill" title="红标项：昨日D19智驾使用率">1</span></td></tr>
+            <tr><td class="col-name">李博恩</td><td>75.0%</td><td class="good">100.0%</td><td class="bad" title="晨会 2 店 + 夕会 0 店 = 2 店次 ÷（5 店 × 2）= 20.0%">20.0%</td><td class="col-bot3"><span class="pill" title="红标项：昨日晨夕会执行率">1</span></td></tr>
+            <tr><td class="col-name">余子恩</td><td class="good">83.3%</td><td class="good">100.0%</td><td class="bad" title="晨会 8 店 + 夕会 5 店 = 13 店次 ÷（16 店 × 2）= 40.6%">40.6%</td><td class="col-bot3"><span class="pill" title="红标项：昨日晨夕会执行率">1</span></td></tr>
+            <tr><td class="col-name">郭天文</td><td>62.5%</td><td>83.3%</td><td class="bad" title="晨会 2 店 + 夕会 3 店 = 5 店次 ÷（6 店 × 2）= 41.7%">41.7%</td><td class="col-bot3"><span class="pill" title="红标项：昨日晨夕会执行率">1</span></td></tr>
+            <tr><td class="col-name">秦启超</td><td class="bad">41.7%</td><td class="good">100.0%</td><td title="晨会 7 店 + 夕会 5 店 = 12 店次 ÷（9 店 × 2）= 66.7%">66.7%</td><td class="col-bot3"><span class="pill" title="红标项：昨日B10智驾使用率">1</span></td></tr>
+            <tr><td class="col-name">黄伟峰</td><td>76.2%</td><td>88.2%</td><td title="晨会 6 店 + 夕会 6 店 = 12 店次 ÷（12 店 × 2）= 50.0%">50.0%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
+            <tr><td class="col-name">方任昊</td><td>50.0%</td><td>90.0%</td><td class="good" title="晨会 9 店 + 夕会 8 店 = 17 店次 ÷（10 店 × 2）= 85.0%">85.0%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
+            <tr><td class="col-name">罗捷</td><td>66.7%</td><td class="good">100.0%</td><td title="晨会 5 店 + 夕会 4 店 = 9 店次 ÷（7 店 × 2）= 64.3%">64.3%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
+            <tr><td class="col-name">熊俊晖</td><td class="good">85.7%</td><td class="good">100.0%</td><td title="晨会 10 店 + 夕会 8 店 = 18 店次 ÷（12 店 × 2）= 75.0%">75.0%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
+            <tr><td class="col-name">高峰强</td><td class="good">100.0%</td><td>66.7%</td><td title="晨会 2 店 + 夕会 1 店 = 3 店次 ÷（3 店 × 2）= 50.0%">50.0%</td><td class="col-bot3"><span class="pill" title="无红标项">0</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -380,7 +379,7 @@
         <span class="legend"><i class="sw good"></i>率值前 3（并列同标）</span>
         <span class="legend"><i class="sw bad"></i>率值后 3（并列同标）</span>
         <span class="legend"><i class="sw hot"></i>bot3 次数 ≥ 2</span>
-        <span class="foot-note">口径：bot3 次数 = 前四项指标中出现标红（后 3 名）的次数，≥2 标红；行序按 bot3 次数降序。昨日晨夕会执行率 =（晨会开展门店数 + 夕会开展门店数）÷（门店数 × 2）。</span>
+        <span class="foot-note">口径：bot3 次数 = 率值指标中出现标红（后 3 名）的次数，≥2 标红；行序按 bot3 次数降序。昨日晨夕会执行率 =（晨会开展门店数 + 夕会开展门店数）÷（门店数 × 2）。</span>
       </div>
     </section>
     <div class="scroll-hint">← 左右滑动查看全部列 →</div>
