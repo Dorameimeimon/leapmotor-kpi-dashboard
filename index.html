@@ -165,10 +165,10 @@
   thead th .th-sub {
     display: block;
     font-size: var(--cell-fs);
-    font-weight: 400;
+    font-weight: 700;
     letter-spacing: .2px;
     line-height: 1.25;
-    color: rgba(255, 255, 255, .78);
+    color: #FFFFFF;
     margin-bottom: 3px;
   }
   thead th .th-main {
@@ -179,9 +179,6 @@
     line-height: 1.25;
   }
   thead th.col-name-h { background: linear-gradient(180deg, #006030 0%, #044F2C 100%); }
-  thead th.col-name-h .th-sub { font-size: var(--cell-fs); font-weight: 700; letter-spacing: .2px; color: #FFFFFF; }
-  thead th.col-name-h .th-main { font-size: var(--cell-fs); font-weight: 400; letter-spacing: .2px; color: rgba(255, 255, 255, .78); }
-  .date-short { display: none; }
 
   /* 表体 */
   tbody tr { --row-bg: #FFFFFF; }
@@ -316,8 +313,6 @@
     table { min-width: 100%; }
     thead th { padding: 8px 3px 9px; }
     thead th .th-sub { white-space: normal; line-height: 1.2; margin-bottom: 2px; }
-    .date-full { display: none; }
-    .date-short { display: inline; }
     thead th .th-main { white-space: normal; line-height: 1.2; }
     tbody td { height: 42px; padding: 0 3px; }
     td.col-name { padding: 0 3px; }
@@ -357,7 +352,7 @@
           </colgroup>
           <thead>
             <tr>
-              <th class="col-name-h"><span class="th-sub"><span class="date-full">2026/12/13</span><span class="date-short">12/13</span></span><span class="th-main">零售经理</span></th>
+              <th class="col-name-h"><span class="th-main">零售经理</span></th>
               <th><span class="th-sub">T-2天试驾后</span><span class="th-main">一次跟进率</span></th>
               <th><span class="th-sub">昨日 B10</span><span class="th-main">智驾使用率</span></th>
               <th><span class="th-sub">昨日 D19</span><span class="th-main">智驾使用率</span></th>
@@ -385,7 +380,7 @@
         <span class="legend"><i class="sw good"></i>率值前 3（并列同标）</span>
         <span class="legend"><i class="sw bad"></i>率值后 3（并列同标）</span>
         <span class="legend"><i class="sw hot"></i>bot3 次数 ≥ 2</span>
-        <span class="foot-note">口径：bot3 次数 = 前四项指标中出现标红（后 3 名）的次数，≥2 标红；行序按 bot3 次数降序。昨日晨夕会执行率 =（晨会开展门店数 + 夕会开展门店数）÷（门店数 × 2），取自晨夕会看板 2026/12/13 列。生成于 2026-12-14 17:55。</span>
+        <span class="foot-note">口径：bot3 次数 = 前四项指标中出现标红（后 3 名）的次数，≥2 标红；行序按 bot3 次数降序。昨日晨夕会执行率 =（晨会开展门店数 + 夕会开展门店数）÷（门店数 × 2），取自晨夕会看板 2026/12/13 列。生成于 2026-12-14 18:00。</span>
       </div>
     </section>
     <div class="scroll-hint">← 左右滑动查看全部列 →</div>
