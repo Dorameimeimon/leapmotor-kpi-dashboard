@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零售经理小计看板 · 2026/12/13</title>
+<style>
+  :root {
+    --excel-blue: #BDD7EE;
+    --good-bg: #E2EFDA;
+    --bad-bg: #FCE4D6;
+    --bad-fg: #C00000;
+    --hot-bg: #FFC7CE;
+    --hot-fg: #9C0006;
+    --line: #000000;
+    --ink: #000000;
+    --muted: #64748B;
+    --page-bg: #EEF1F5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    padding: 34px 20px 46px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 1180px; margin: 0 auto; }
+
+  /* ---------- 顶部标题 ---------- */
+  .topbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 0 4px;
+    margin-bottom: 16px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #111827;
+    line-height: 1.2;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+    padding-bottom: 3px;
+  }
+  .meta .chip {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 1px solid #D7DEE8;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+  }
+
+  /* ---------- 表格卡片 ---------- */
+  .card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .10), 0 1px 2px rgba(15, 23, 42, .06);
+    overflow: hidden;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #FFFFFF;
+  }
+  col.col-date { width: 16.6667%; }
+
+  th, td {
+    border: 2px solid var(--line);
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  thead th {
+    background: var(--excel-blue);
+    color: #000000;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .5px;
+    height: 94px;
+    padding: 10px 8px;
+  }
+  thead th.col-date {
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: .3px;
+  }
+
+  tbody td {
+    height: 46px;
+    padding: 0 8px;
+    font-size: 28px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    background: #FFFFFF;
+    color: #000000;
+  }
+  tbody td.col-name {
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+  }
+
+  /* 率值前 3：浅绿底 + 黑字加粗 */
+  td.good { background: var(--good-bg); font-weight: 700; color: #000000; }
+  /* 率值后 3：浅橙底 + 深红字加粗 */
+  td.bad  { background: var(--bad-bg);  font-weight: 700; color: var(--bad-fg); }
+  /* bot3 次数前 3：浅粉底 + 深红字 */
+  td.hot  { background: var(--hot-bg);  font-weight: 400; color: var(--hot-fg); }
+
+  /* ---------- 卡片底部说明 ---------- */
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 18px;
+    padding: 13px 18px 14px;
+    border-top: 1px solid #E5E7EB;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #4B5563;
+    background: #FFFFFF;
+  }
+  .legend { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .sw {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, .28);
+  }
+  .sw.good { background: var(--good-bg); }
+  .sw.bad  { background: var(--bad-bg); }
+  .sw.hot  { background: var(--hot-bg); }
+  .foot-note { flex-basis: 100%; color: #6B7280; }
+
+  .scroll-hint {
+    display: none;
+    text-align: center;
+    font-size: 12px;
+    color: #94A3B8;
+    margin-top: 10px;
+    letter-spacing: .5px;
+  }
+
+  @media (max-width: 960px) {
+    body { padding: 20px 12px 30px; }
+    .topbar { align-items: center; margin-bottom: 12px; }
+    h1 { font-size: 21px; letter-spacing: .5px; }
+    .eyebrow { font-size: 11px; margin-bottom: 5px; }
+    .meta { padding-bottom: 0; }
+    .scroll-hint { display: block; }
+  }
+
+  @media print {
+    body { background: #FFFFFF; padding: 0; }
+    .topbar, .scroll-hint { display: none; }
+    .card { box-shadow: none; border-radius: 0; }
+    table { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="eyebrow">零跑汽车 · 华南大区</div>
+        <h1>零售经理小计看板</h1>
+      </div>
+      <div class="meta">
+        <span class="chip">数据日期 2026/12/13</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <colgroup>
+            <col class="col-date">
+            <col><col><col><col><col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="col-date">2026/12/13</th>
+              <th>T-2天试驾后<br>一次跟进率</th>
+              <th>昨日B10<br>智驾使用率</th>
+              <th>昨日D19<br>智驾使用率</th>
+              <th>昨日晨夕会<br>执行率</th>
+              <th>bot3次数</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="col-name">李传华</td><td class="bad">82.2%</td><td class="bad">47.1%</td><td class="bad">62.5%</td><td title="晨会 7 店 + 夕会 7 店 = 14 店次 ÷（15 店 × 2）= 46.7%">46.7%</td><td class="hot">3</td></tr>
+            <tr><td class="col-name">胡浩</td><td class="bad">79.8%</td><td>71.4%</td><td class="bad">33.3%</td><td class="good" title="晨会 4 店 + 夕会 4 店 = 8 店次 ÷（5 店 × 2）= 80.0%">80.0%</td><td class="hot">2</td></tr>
+            <tr><td class="col-name">陈恒惕</td><td class="good">92.2%</td><td class="bad">20.0%</td><td class="bad">0.0%</td><td class="good" title="晨会 5 店 + 夕会 5 店 = 10 店次 ÷（6 店 × 2）= 83.3%">83.3%</td><td class="hot">2</td></tr>
+            <tr><td class="col-name">李博恩</td><td>87.8%</td><td>75.0%</td><td class="good">100.0%</td><td class="bad" title="晨会 2 店 + 夕会 0 店 = 2 店次 ÷（5 店 × 2）= 20.0%">20.0%</td><td>1</td></tr>
+            <tr><td class="col-name">黄伟峰</td><td class="bad">81.8%</td><td>76.2%</td><td>88.2%</td><td title="晨会 6 店 + 夕会 6 店 = 12 店次 ÷（12 店 × 2）= 50.0%">50.0%</td><td>1</td></tr>
+            <tr><td class="col-name">余子恩</td><td>86.9%</td><td class="good">83.3%</td><td class="good">100.0%</td><td class="bad" title="晨会 8 店 + 夕会 5 店 = 13 店次 ÷（16 店 × 2）= 40.6%">40.6%</td><td>1</td></tr>
+            <tr><td class="col-name">郭天文</td><td>86.1%</td><td>62.5%</td><td>83.3%</td><td class="bad" title="晨会 2 店 + 夕会 3 店 = 5 店次 ÷（6 店 × 2）= 41.7%">41.7%</td><td>1</td></tr>
+            <tr><td class="col-name">秦启超</td><td class="good">90.9%</td><td class="bad">41.7%</td><td class="good">100.0%</td><td title="晨会 7 店 + 夕会 5 店 = 12 店次 ÷（9 店 × 2）= 66.7%">66.7%</td><td>1</td></tr>
+            <tr><td class="col-name">方任昊</td><td>86.1%</td><td>50.0%</td><td>90.0%</td><td class="good" title="晨会 9 店 + 夕会 8 店 = 17 店次 ÷（10 店 × 2）= 85.0%">85.0%</td><td>0</td></tr>
+            <tr><td class="col-name">罗捷</td><td>88.0%</td><td>66.7%</td><td class="good">100.0%</td><td title="晨会 5 店 + 夕会 4 店 = 9 店次 ÷（7 店 × 2）= 64.3%">64.3%</td><td>0</td></tr>
+            <tr><td class="col-name">熊俊晖</td><td>89.7%</td><td class="good">85.7%</td><td class="good">100.0%</td><td title="晨会 10 店 + 夕会 8 店 = 18 店次 ÷（12 店 × 2）= 75.0%">75.0%</td><td>0</td></tr>
+            <tr><td class="col-name">高峰强</td><td class="good">91.4%</td><td class="good">100.0%</td><td>66.7%</td><td title="晨会 2 店 + 夕会 1 店 = 3 店次 ÷（3 店 × 2）= 50.0%">50.0%</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-foot">
+        <span class="legend"><i class="sw good"></i>率值前 3（并列同标）</span>
+        <span class="legend"><i class="sw bad"></i>率值后 3（并列同标）</span>
+        <span class="legend"><i class="sw hot"></i>bot3 次数前 3</span>
+        <span class="foot-note">口径：昨日晨夕会执行率 =（晨会开展门店数 + 夕会开展门店数）÷（门店数 × 2），数据取自晨夕会看板（2026/12/13）；行序按 bot3 次数降序。生成于 2026-12-14 17:01。</span>
+      </div>
+    </section>
+    <div class="scroll-hint">← 左右滑动查看全部列 →</div>
+  </main>
+</body>
+</html>
